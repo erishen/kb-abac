@@ -115,11 +115,11 @@ Install the official prebuilt binary (no compiler needed):
 
 ```sh
 # Linux x64 — see releases for linux-arm64 / darwin-arm64 / darwin-x64
-VER=v0.11.0
+VER=v0.15.3
 curl -fsSL -o /tmp/lume.tar.gz \
   "https://github.com/erishen/lume/releases/download/$VER/lume-linux-x64.tar.gz"
 tar -xzf /tmp/lume.tar.gz && sudo install -m755 lume-linux-x64/bin/lume /usr/local/bin/lume
-lume --version    # → lume 0.11.0
+lume --version    # → lume 0.15.3
 ```
 
 Or let the repo fetch it for you into `.tools/` (no root, no PATH changes):
@@ -130,10 +130,10 @@ make bootstrap    # downloads the release binary matching this platform
 
 The Docker image needs no manual install — `docker/Dockerfile` pulls the same
 release binary automatically. To pin or upgrade the runtime, set
-`LUME_VERSION` (default `v0.11.0`):
+`LUME_VERSION` (default `v0.15.3`):
 
 ```sh
-LUME_VERSION=v0.11.0 docker compose up -d --build
+LUME_VERSION=v0.15.3 docker compose up -d --build
 ```
 
 ## Quick start

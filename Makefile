@@ -37,7 +37,7 @@ ifeq ($(LUME),)
 endif
 
 # 运行时版本（bootstrap 下载与 Dockerfile 的默认值保持一致）
-LUME_VERSION ?= v0.11.0
+LUME_VERSION ?= v0.15.3
 TOOLS_DIR    := $(ROOT)/.tools
 # 语法检查/运行前的统一守卫：LUME 未解析到可执行文件就报清晰错误。
 define require_lume

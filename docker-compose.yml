@@ -8,7 +8,7 @@
 #
 # lume 运行时由 Dockerfile 从 GitHub Release 拉取官方静态二进制，不再依赖
 # 本地自建的 lume 基础镜像。可用 LUME_VERSION 固定/升级运行时版本：
-#   LUME_VERSION=v0.11.0 docker compose up -d --build
+#   LUME_VERSION=v0.15.3 docker compose up -d --build
 # 版本清单见 https://github.com/erishen/lume/releases
 # ============================================================================
 
@@ -20,7 +20,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       args:
-        LUME_VERSION: ${LUME_VERSION:-v0.11.0}
+        LUME_VERSION: ${LUME_VERSION:-v0.15.3}
     image: kb-abac:latest
     container_name: kb-abac
     environment:

@@ -109,11 +109,11 @@ examples/          # 第三方消费方样例 + curl 脚本
 
 ```sh
 # Linux x64；其它平台见 releases（linux-arm64 / darwin-arm64 / darwin-x64）
-VER=v0.11.0
+VER=v0.15.3
 curl -fsSL -o /tmp/lume.tar.gz \
   "https://github.com/erishen/lume/releases/download/$VER/lume-linux-x64.tar.gz"
 tar -xzf /tmp/lume.tar.gz && sudo install -m755 lume-linux-x64/bin/lume /usr/local/bin/lume
-lume --version    # → lume 0.11.0
+lume --version    # → lume 0.15.3
 ```
 
 或者让仓库替你下到 `.tools/`（无需 root、不改 PATH）：
@@ -123,10 +123,10 @@ make bootstrap    # 按当前平台下载对应 release 二进制
 ```
 
 容器路径不需要手工安装 —— `docker/Dockerfile` 会自动拉同一份 release 二进制。
-要固定或升级运行时版本，设置 `LUME_VERSION`（默认 `v0.11.0`）：
+要固定或升级运行时版本，设置 `LUME_VERSION`（默认 `v0.15.3`）：
 
 ```sh
-LUME_VERSION=v0.11.0 docker compose up -d --build
+LUME_VERSION=v0.15.3 docker compose up -d --build
 ```
 
 ## 快速开始
