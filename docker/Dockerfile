@@ -79,7 +79,8 @@ WORKDIR /app
 COPY --chown=10001:10001 server.lume /app/server.lume
 COPY --chown=10001:10001 data/       /app/data/
 COPY --chown=10001:10001 www/        /app/www/
-COPY --chown=10001:10001 shared/     /app/shared/
+# 只拷运行必需的三份引擎（不整目录：README/Makefile/tools 夹具不进运行时镜像）。
+COPY --chown=10001:10001 shared/abac.lume shared/admin.lume shared/json.lume /app/shared/
 
 # 运行时可写层（STATE_DIR 默认 state，相对 WORKDIR /app）：
 # 引擎对每个 DENY 会往 state/abac-audit.jsonl 追加一行。scratch 镜像里这个
