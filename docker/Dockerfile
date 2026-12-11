@@ -45,7 +45,8 @@ RUN chmod +x /usr/local/bin/fetch-lume \
  && if ! ls /local/*.tar.gz >/dev/null 2>&1; then \
       apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*; \
     fi \
- && fetch-lume
+ && fetch-lume \
+ && : > /out/state.keep
 
 # ---- 阶段 2：最终镜像 ----------------------------------------------------
 # 静态二进制 + 极简 rootfs：只需要 CA 证书（出站 TLS）和时区数据。
