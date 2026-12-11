@@ -32,34 +32,20 @@
 # ---- 阶段 1：取 lume 运行时 ----------------------------------------------
 # 用 buildx 的 TARGETARCH 自动匹配 x64 / arm64，无需为两种架构各写一遍。
 FROM debian:bookworm-slim AS lume-fetch
-
 ARG LUME_VERSION=v0.15.3
 ARG TARGETARCH
 
-# 只装下载 + 解包 + 校验所需的最小工具；--no-install-recommends 控制体积。
-RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl \
- && rm -rf /var/lib/apt/lists/*
-
-# 下载静态版 tarball 并校验 sha256；校验失败直接让构建失败，
-# 避免把一个损坏/被篡改的二进制打进镜像。
-RUN set -eu; \
-    case "${TARGETARCH}" in \
-      amd64|"") ARCH=x64 ;; \
-      arm64)    ARCH=arm64 ;; \
-      *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
-    BASE="https://github.com/erishen/lume/releases/download/${LUME_VERSION}"; \
-    ASSET="lume-linux-${ARCH}-static"; \
-    mkdir -p /out; \
-    curl -fsSL --retry 3 -o "/out/${ASSET}.tar.gz" "${BASE}/${ASSET}.tar.gz"; \
-    curl -fsSL --retry 3 -o "/out/${ASSET}.sha256" "${BASE}/${ASSET}.sha256"; \
-    cd /out; \
-    sha256sum -c "${ASSET}.sha256"; \
-    tar -xzf "${ASSET}.tar.gz"; \
-    install -m 0755 "${ASSET}/bin/lume" /out/lume; \
-    : > /out/state.keep; \
-    /out/lume --version
+# 取包逻辑全站共用（knowledge/shared/docker/fetch-lume.sh）：本地包优先，否则才连
+# GitHub；两条路径都过 sha256 校验与「包内版本 vs LUME_VERSION」护栏。CA 包另用
+# 共享文件 COPY 进来（最终镜像要从本阶段取 /etc/ssl/certs，离线构建时不能靠包管理器）。
+COPY knowledge/shared/docker/fetch-lume.sh /usr/local/bin/fetch-lume
+COPY knowledge/shared/docker/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+COPY knowledge/kb-abac/docker/lume-local/ /local/
+RUN chmod +x /usr/local/bin/fetch-lume \
+ && if ! ls /local/*.tar.gz >/dev/null 2>&1; then \
+      apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*; \
+    fi \
+ && fetch-lume
 
 # ---- 阶段 2：最终镜像 ----------------------------------------------------
 # 静态二进制 + 极简 rootfs：只需要 CA 证书（出站 TLS）和时区数据。
